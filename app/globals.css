@@ -1,49 +1,103 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+
+body { background: #1a1a2e; color: #e0e0e0; min-height: 100vh; }
+
+.header { background: #e63946; padding: 1.5rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.header h1 { font-size: 2rem; font-weight: 900; color: white; letter-spacing: 2px; text-transform: uppercase; }
+.header p { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 4px; }
+
+.busca-wrap { max-width: 500px; margin: 2rem auto 1rem; padding: 0 1rem; }
+.busca-wrap input {
+  width: 100%; padding: 12px 20px;
+  border: 2px solid #2e2e4a; border-radius: 99px;
+  background: #16213e; color: #e0e0e0;
+  font-size: 1rem; outline: none; transition: border 0.2s;
+}
+.busca-wrap input:focus { border-color: #e63946; }
+.busca-wrap input::placeholder { color: #4a4a6a; }
+
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.card {
+  background: #16213e; border-radius: 16px;
+  border: 2px solid #2e2e4a; padding: 1rem;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s; text-decoration: none; color: inherit;
+  display: block;
+}
+.card:hover { border-color: #e63946; transform: translateY(-4px); box-shadow: 0 8px 20px rgba(230,57,70,0.2); }
+.card img { width: 100px; height: 100px; }
+.card .numero { font-size: 0.75rem; color: #4a4a6a; font-weight: 600; }
+.card .nome { font-size: 1rem; font-weight: 700; text-transform: capitalize; margin: 4px 0; color: #fff; }
+.tipos { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.tipo {
+  padding: 2px 10px; border-radius: 99px;
+  font-size: 0.7rem; font-weight: 600; text-transform: capitalize; color: white;
 }
 
-html {
-  height: 100%;
+.paginacao { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; }
+.paginacao button {
+  padding: 10px 24px; border-radius: 99px; border: none;
+  background: #e63946; color: white; font-weight: 700;
+  font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
 }
+.paginacao button:hover { background: #c1121f; }
+.paginacao button:disabled { background: #2e2e4a; color: #4a4a6a; cursor: not-allowed; }
+.paginacao span { font-size: 0.9rem; color: #7a7a9a; }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+.loading { text-align: center; padding: 4rem; font-size: 1.1rem; color: #7a7a9a; }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.detalhe-wrap { max-width: 700px; margin: 2rem auto; padding: 1rem; }
+.btn-voltar {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 99px;
+  background: #16213e; border: 2px solid #2e2e4a;
+  color: #e0e0e0; text-decoration: none; font-weight: 600;
+  font-size: 0.9rem; margin-bottom: 1.5rem; transition: border 0.2s;
 }
+.btn-voltar:hover { border-color: #e63946; color: #e63946; }
+.detalhe-card { background: #16213e; border-radius: 20px; border: 2px solid #2e2e4a; overflow: hidden; }
+.detalhe-topo { padding: 2rem; text-align: center; }
+.detalhe-topo img { width: 180px; height: 180px; }
+.detalhe-topo .numero { color: #4a4a6a; font-size: 0.9rem; font-weight: 700; }
+.detalhe-topo h2 { font-size: 2rem; font-weight: 900; text-transform: capitalize; color: #fff; margin: 6px 0; }
+.detalhe-info { padding: 1.5rem; border-top: 2px solid #2e2e4a; }
+.detalhe-info h3 { font-size: 0.8rem; text-transform: uppercase; color: #4a4a6a; letter-spacing: 1px; margin-bottom: 0.8rem; }
+.stats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+.stat { display: flex; align-items: center; gap: 10px; }
+.stat-nome { font-size: 0.8rem; color: #9a9ab0; width: 100px; text-transform: capitalize; }
+.stat-valor { font-size: 0.85rem; font-weight: 700; color: #fff; width: 35px; text-align: right; }
+.stat-barra-wrap { flex: 1; background: #2e2e4a; border-radius: 99px; height: 8px; overflow: hidden; }
+.stat-barra { height: 100%; border-radius: 99px; background: #e63946; transition: width 0.8s; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.info-item { background: #1a1a2e; border-radius: 12px; padding: 1rem; text-align: center; }
+.info-item span { display: block; font-size: 0.75rem; color: #4a4a6a; margin-bottom: 4px; }
+.info-item strong { font-size: 1.1rem; color: #fff; }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
+.tipo-fire { background: #ff6b35; }
+.tipo-water { background: #4a90d9; }
+.tipo-grass { background: #5cb85c; }
+.tipo-electric { background: #f0c040; color: #1a1a2e !important; }
+.tipo-psychic { background: #f85888; }
+.tipo-ice { background: #98d8d8; color: #1a1a2e !important; }
+.tipo-dragon { background: #7038f8; }
+.tipo-dark { background: #705848; }
+.tipo-fairy { background: #ee99ac; color: #1a1a2e !important; }
+.tipo-normal { background: #a8a878; }
+.tipo-fighting { background: #c03028; }
+.tipo-flying { background: #a890f0; }
+.tipo-poison { background: #a040a0; }
+.tipo-ground { background: #e0c068; color: #1a1a2e !important; }
+.tipo-rock { background: #b8a038; }
+.tipo-bug { background: #a8b820; color: #1a1a2e !important; }
+.tipo-ghost { background: #705898; }
+.tipo-steel { background: #b8b8d0; color: #1a1a2e !important; }
+/* MODAL POKEMON */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+.modal-poke { background: #16213e; border-radius: 20px; border: 2px solid #2e2e4a; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; }
+.fechar { position: absolute; top: 1rem; right: 1rem; background: #2e2e4a; border: none; color: #e0e0e0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; font-weight: 700; }
+.fechar:hover { background: #e63946; }
